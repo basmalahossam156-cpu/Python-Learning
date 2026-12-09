@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منصة Python Learning لتعلم البرمجة الشيئية باستخدام بايثون.">
+  <title>Python Learning | تعلم البرمجة</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" data-page="home">
+    <img src="8a2b31e2-4f1b-4c48-bba0-838516ece276.png" alt="python logo">
+    <span>Python <b>Learning</b></span>
+
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav id="mainNav">
+    <button class="nav-link active" data-page="home">الرئيسية</button>
+    <button class="nav-link" data-page="chapters">الدروس</button>
+    <button class="nav-link" data-page="quiz">الاختبارات</button>
+    <button class="nav-link" data-page="about">عن الموقع</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- الصفحة الرئيسية -->
+
+<section id="home" class="page active">
+
+  <div class="hero">
+
+    <div class="hero-content">
+      <span class="eyebrow">منصتك للتعلم والتطبيق</span>
+
+      <h1>
+        مرحبًا بك في عالم
+        <span>Python Learning</span>
+      </h1>
+
+      <p>
+        تعلّم البرمجة الشيئية خطوة بخطوة،
+        وافهم المفاهيم، ثم جرّب كتابة الأكواد وتشغيلها بنفسك.
+      </p>
+
+      <button class="btn btn-yellow" data-page="chapters">
+        ابدأ التعلم ←
+      </button>
+    </div>
+
+    <div class="video-card">
+      <video controls autoplay playsinline width="100%">
+        <source src="فيديو بايثون.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption">
+        رحلتك في تعلم Python تبدأ من هنا
+      </div>
+    </div>
+
+  </div>
+
+  <section class="welcome section-wrap">
+
+    <div class="section-heading">
+      <span class="mini-icon">✦</span>
+
+      <div>
+        <h2>ابدأ رحلتك البرمجية</h2>
+        <p>كل ما تحتاجه للتعلم والتطبيق في مكان واحد</p>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <img src="Interactive Python Learning Book.png" class="feature-image">
+        <h3>شرح مبسط</h3>
+        <p>دروس مرتبة تشرح المفاهيم البرمجية خطوة بخطوة.</p>
+      </article>
+
+      <article class="feature-card">
+        <img src="Glossy Python Coding Laptop Icon.png" class="feature-image">
+        <h3>تطبيق عملي</h3>
+        <p>اكتب الكود بنفسك وشاهد نتيجة تشغيله مباشرة.</p>
+      </article>
+
+      <article class="feature-card">
+        <img src="Glossy Python Trophy Icon.png" class="feature-image">
+        <h3>اختبر معلوماتك</h3>
+        <p>قيّم فهمك من خلال أسئلة تفاعلية بعد التعلم.</p>
+      </article>
+
+    </div>
+  </section>
+</section>
+
+
+<!-- صفحة الفصول -->
+
+<section id="chapters" class="page">
+
+  <div class="page-banner">
+    <img src="Glossy 3D Python Book Stack Icon.png" class="banner-image">
+    
+    
+
+    <div>
+      <h1>الفصول الدراسية</h1>
+      <p>اختر الفصل الذي تريد البدء به</p>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </div>
+
+</section>
+
+
+<!-- صفحة الدرس -->
+
+<section id="lesson" class="page">
+
+  <div class="breadcrumbs">
+    <button data-page="home">الرئيسية</button> /
+    <button data-page="chapters">الدروس</button> /
+    <span id="lessonCrumb">الدرس</span>
+  </div>
+
+  <div class="lesson-layout">
+
+    <article class="lesson-main">
+
+      <div class="lesson-title-row">
+        <span class="lesson-book">📖</span>
+
+        <div>
+          <span class="eyebrow" id="lessonNumber">الدرس الأول</span>
+          <h1 id="lessonTitle">مقدمة في البرمجة الشيئية</h1>
+        </div>
+      </div>
+
+      <div class="content-card">
+
+        <h2>شرح الدرس</h2>
+
+        <div id="lessonExplanation" class="lesson-text"></div>
+
+        <div class="note-box">
+          💡 تذكّر: حاول فهم الفكرة أولًا، ثم انتقل إلى كتابة الكود وتجربته بنفسك.
+        </div>
+
+        <h2>مثال عملي</h2>
+
+        <p id="exampleDescription"></p>
+
+        <pre class="code-sample">
+<code id="exampleCode"></code>
+        </pre>
+
+      </div>
+
+
+      <!-- مساحة التطبيق العملي -->
+
+      <div class="practice-card">
+
+        <div class="practice-heading">
+
+          <div>
+            <span class="eyebrow">حان وقت التطبيق</span>
+            <h2>جرّب بنفسك</h2>
+          </div>
+
+          <span class="laptop-icon">⌨</span>
+
+        </div>
+
+        <p>
+          اكتب كود Python في المساحة التالية،
+          ثم اضغط على تشغيل الكود لمشاهدة النتيجة.
+        </p>
+
+        <div class="editor-top">
+          <span>Python Editor</span>
+          <span class="live-dot">● جاهز للتشغيل</span>
+        </div>
+
+        <textarea
+          id="codeEditor"
+          spellcheck="false"
+          dir="ltr"
+          aria-label="محرر أكواد بايثون"
+        ># اكتب الكود الخاص بك هنا
+print("مرحبًا بك في Python!")</textarea>
+
+        <div class="editor-actions">
+
+          <button class="btn btn-yellow" id="runCode">
+            ▶ تشغيل الكود
+          </button>
+
+          <button class="btn btn-light" id="clearCode">
+            مسح الكود
+          </button>
+
+          <button class="btn btn-light" id="resetCode">
+            إعادة المثال
+          </button>
+
+          <button class="btn btn-light" id="copyCode">
+            نسخ الكود
+          </button>
+
+        </div>
+
+        <div class="output-box">
+
+          <div class="output-title">
+            <span>نتيجة التشغيل</span>
+            <span id="runStatus">في انتظار التشغيل</span>
+          </div>
+
+          <pre id="output" dir="ltr">
+ستظهر نتيجة الكود هنا...
+          </pre>
+
+        </div>
+
+        <p class="editor-hint">
+          يتم تشغيل Python داخل المتصفح باستخدام Pyodide.
+          يلزم الاتصال بالإنترنت عند أول تشغيل.
+        </p>
+
+      </div>
+
+
+      <!-- التنقل بين الدروس -->
+
+      <div class="lesson-navigation">
+
+        <button class="btn btn-light" id="prevLesson">
+          → الدرس السابق
+        </button>
+
+        <button class="btn btn-blue" data-page="chapters">
+          ☷ العودة إلى قائمة الدروس
+        </button>
+
+        <button class="btn btn-yellow" id="nextLesson">
+          الدرس التالي ←
+        </button>
+
+      </div>
+
+    </article>
+
+
+    <aside class="lesson-aside">
+
+      <div class="progress-card">
+        <h3>تقدمك في التعلم</h3>
+
+        <div class="progress-track">
+          <span id="progressBar"></span>
+        </div>
+
+        <b id="progressText">0% مكتمل</b>
+      </div>
+
+      <div class="aside-card">
+        <h3>محتويات الدرس</h3>
+        <p>١. الشرح النظري</p>
+        <p>٢. المثال العملي</p>
+        <p>٣. جرّب بنفسك</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- صفحة الاختبارات -->
+
+<section id="quiz" class="page">
+
+  <div class="page-banner">
+    <img src="Glossy Checklist and Pencil Icon.png" class="banner-image">
+
+    <div>
+      <h1>اختبر معلوماتك</h1>
+      <p>أجب عن الأسئلة التالية واكتشف مدى تقدمك</p>
+    </div>
+  </div>
+
+  <div class="quiz-container">
+
+    <div class="quiz-progress">
+      <span id="quizProgress"></span>
+    </div>
+
+    <form id="quizForm">
+
+      <div id="quizQuestions"></div>
+
+      <button class="btn btn-yellow submit-quiz" type="submit">
+        تسليم الإجابات ✓
+      </button>
+
+    </form>
+
+    <div id="quizResult" class="quiz-result hidden"></div>
+
+  </div>
+
+</section>
+
+
+<!-- صفحة عن الموقع -->
+
+<section id="about" class="page">
+
+  <div class="page-banner">
+    <img src="Glossy Golden Information Button.png" class="banner-image">
+
+
+    <div>
+      <h1>عن الموقع</h1>
+      <p>مساحة تعليمية للتعلم بالممارسة</p>
+    </div>
+  </div>
+
+  <div class="about-card">
+
+    <h2>ما هي منصة Python Learning؟</h2>
+
+    <p>
+      منصة تعليمية تساعد الطلاب والمتدربين على فهم مفاهيم
+      البرمجة الشيئية باستخدام لغة Python من خلال الشرح
+      والأمثلة والتطبيق العملي والاختبارات.
+    </p>
+
+    <p>
+      هدفنا أن تنتقل من قراءة الكود إلى كتابته وتشغيله
+      وفهم نتيجته بنفسك.
+    </p>
+
+    <button class="btn btn-yellow" data-page="chapters">
+      استكشف الدروس
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- صفحة الشكر النهائية -->
+
+<section id="thanks" class="page">
+
+  <div class="thanks-card">
+
+    <div class="confetti">✦　✧　✦</div>
+
+    <div class="trophy">🏆</div>
+
+    <h1>شكرًا لكم!</h1>
+
+    <h2>
+      شكرًا لرحلتكم التعليمية معنا في Python Learning
+    </h2>
+
+    <p>
+      نتمنى أن تكونوا قد استفدتم من رحلتكم التعليمية.
+      استمروا في التعلم والتطبيق العملي لتطوير مهاراتكم البرمجية.
+    </p>
+
+    <button class="btn btn-yellow" data-page="home">
+      ⌂ العودة إلى الصفحة الرئيسية
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- تذييل الموقع -->
+
+<footer class="footer">
+
+  <div class="footer-brand">
+
+    <img src="8a2b31e2-4f1b-4c48-bba0-838516ece276.png" alt="python logo">
+
+    <div>
+      <h2>Python Learning</h2>
+      <p>منصتك لتعلّم لغة البايثون.</p>
+    </div>
+
+  </div>
+
+  <div>
+    <h3>روابط سريعة</h3>
+    <button data-page="home">الرئيسية</button>
+    <button data-page="chapters">الدروس</button>
+    <button data-page="quiz">الاختبارات</button>
+  </div>
+
+  <div>
+    <h3>ابدأ الآن</h3>
+    <p>تعلّم، طبّق، واختبر معلوماتك.</p>
+    <button class="footer-cta" data-page="chapters">
+      ابدأ التعلم ←
+    </button>
+  </div>
+
+  <div class="copyright">
+    © 2026 Python Learning — جميع الحقوق محفوظة
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
